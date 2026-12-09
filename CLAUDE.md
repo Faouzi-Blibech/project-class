@@ -23,17 +23,22 @@ Team: Soulaima Mzoughi and Samar Ghiloufi. The original proposal is the PDF in t
 | PHP | Runs on the server. Reads forms, checks logins, reads and writes the data, then builds the HTML page. |
 | PHP sessions | How the site remembers you are logged in between pages. |
 | .txt files | The "database". No real database is used, only text files. |
-| Docker | Runs PHP + Apache for you, so nothing to install except Docker Desktop. |
+| PHP built-in server | Started with one command; it is what lets you open the site on your own computer. |
 
 ## 3. How to run it
 
-1. Start Docker Desktop.
-2. In this folder run: `docker compose up --build`
-3. Open http://localhost:8080
-4. Admin login: `admin@uniride.local` / `admin123` (change it in `docker-compose.yml`).
-5. Stop with Ctrl+C, or `docker compose down`.
+You need PHP 8.1 or newer on your computer.
+- Windows: download PHP from https://windows.php.net/download (unzip it, add its folder to PATH), or install XAMPP, which includes PHP.
+- Check it works: open a terminal and type `php -v`.
 
-Edit any file in `public/` or `includes/` and refresh the browser. No rebuild needed.
+Then:
+1. Open a terminal in this project folder.
+2. Run: `php -S localhost:8080 -t public`
+3. Open http://localhost:8080 in your browser.
+4. Admin login: `admin@uniride.local` / `admin123`. To change it, edit `seed_data()` in `includes/storage.php` before the first run (or delete `data/users.txt` and run again).
+5. Stop the server with Ctrl+C.
+
+Edit any file and refresh the browser. No restart needed.
 
 ## 4. Folder map
 
@@ -53,7 +58,6 @@ includes/      code shared by all pages (not reachable from the browser)
   bootstrap.php  starts the session, helpers, security checks, page header/footer
   storage.php    reads and writes the .txt files
 data/          the .txt files, created automatically on first run (git-ignored)
-Dockerfile, docker-compose.yml   how the app is run
 ```
 
 ## 5. How a page works (follow one request)
@@ -124,4 +128,4 @@ To reset everything, stop the app and delete the `data/*.txt` files; they are re
 - Do not commit `data/*.txt` (they hold real accounts).
 - Do not commit or push unless the owner asks.
 - No emojis in code, docs or commit messages.
-- Run and test inside Docker, not with global installs.
+- Run it with the PHP built-in server (section 3). No Docker.

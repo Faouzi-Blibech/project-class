@@ -7,10 +7,12 @@ Stack: HTML, CSS, JavaScript, PHP, PHP sessions. Storage: text files (one JSON o
 
 ## Run
 
-    docker compose up --build
+Needs PHP 8.1 or newer (`php -v` to check).
+
+    php -S localhost:8080 -t public
 
 Open http://localhost:8080. Default admin (change before any real use): `admin@uniride.local` / `admin123`
-(set `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `docker-compose.yml`; the admin is created on first request if no users exist).
+(created on first request if no users exist; edit `seed_data()` in `includes/storage.php` to change it).
 
 ## Layout
 
