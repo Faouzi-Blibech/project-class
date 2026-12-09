@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;margin:0;color:#1f2937;background:#f9fafb}
+.top{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1.5rem;background:#1d4ed8}
+.top a{color:#fff;text-decoration:none;margin-left:1rem}
+.brand{font-weight:700;font-size:1.25rem;margin-left:0!important}
+main{max-width:860px;margin:1.5rem auto;padding:0 1rem}
+footer{text-align:center;padding:1.5rem;color:#6b7280}
+.hero{text-align:center;padding:2rem 0}
+.stack{display:grid;gap:.75rem;max-width:420px}
+.stack label{display:grid;gap:.25rem}
+.inline{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+input,button{padding:.5rem;border:1px solid #d1d5db;border-radius:6px;font:inherit}
+button{background:#1d4ed8;color:#fff;border:0;cursor:pointer}
+button.danger{background:#b91c1c}
+table{width:100%;border-collapse:collapse;margin:.5rem 0 1rem}
+th,td{padding:.5rem;border-bottom:1px solid #e5e7eb;text-align:left}
+.card{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:.75rem;margin:.5rem 0}
+.flash{background:#dcfce7;padding:.5rem .75rem;border-radius:6px}
+.error{background:#fee2e2;padding:.5rem .75rem;border-radius:6px}
