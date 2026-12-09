@@ -5,13 +5,13 @@ Team: Soulaima Mzoughi, Samar Ghiloufi.
 
 Stack: HTML, CSS, JavaScript, PHP, PHP sessions. Storage: text files (one JSON object per line) in `data/`, no database.
 
-## Run
+## Run (XAMPP)
 
-Needs PHP 8.1 or newer (`php -v` to check).
+1. Start Apache in the XAMPP Control Panel.
+2. Copy this folder to `C:\xampp\htdocs\uniride`.
+3. Open http://localhost/uniride/
 
-    php -S localhost:8080 -t public
-
-Open http://localhost:8080. Default admin (change before any real use): `admin@uniride.local` / `admin123`
+Default admin (change before any real use): `admin@uniride.local` / `admin123`
 (created on first request if no users exist; edit `seed_data()` in `includes/storage.php` to change it).
 
 ## Layout

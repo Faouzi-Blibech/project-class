@@ -23,22 +23,21 @@ Team: Soulaima Mzoughi and Samar Ghiloufi. The original proposal is the PDF in t
 | PHP | Runs on the server. Reads forms, checks logins, reads and writes the data, then builds the HTML page. |
 | PHP sessions | How the site remembers you are logged in between pages. |
 | .txt files | The "database". No real database is used, only text files. |
-| PHP built-in server | Started with one command; it is what lets you open the site on your own computer. |
+| XAMPP (Apache + PHP) | Runs the site on your own computer. |
 
-## 3. How to run it
+## 3. How to run it (XAMPP)
 
-You need PHP 8.1 or newer on your computer.
-- Windows: download PHP from https://windows.php.net/download (unzip it, add its folder to PATH), or install XAMPP, which includes PHP.
-- Check it works: open a terminal and type `php -v`.
-
-Then:
-1. Open a terminal in this project folder.
-2. Run: `php -S localhost:8080 -t public`
-3. Open http://localhost:8080 in your browser.
-4. Admin login: `admin@uniride.local` / `admin123`. To change it, edit `seed_data()` in `includes/storage.php` before the first run (or delete `data/users.txt` and run again).
-5. Stop the server with Ctrl+C.
+1. Install and open XAMPP, then start **Apache** in the XAMPP Control Panel. (MySQL is not needed.)
+2. Copy this whole project folder into `C:\xampp\htdocs\` and name it `uniride`.
+3. Open http://localhost/uniride/ in your browser. It jumps to the site in `public/`.
+4. Admin login: `admin@uniride.local` / `admin123`. To change it, edit `seed_data()` in `includes/storage.php` before the first visit (or delete `data/users.txt` and visit again).
+5. Stop by clicking Stop next to Apache.
 
 Edit any file and refresh the browser. No restart needed.
+
+If you get a "cannot write" error, check that the `data/` folder is not read-only (right click, Properties).
+
+Note: `data/` and `includes/` each contain a `.htaccess` file with `Require all denied`. It stops people opening `data/users.txt` or the code in the browser. Do not delete those files.
 
 ## 4. Folder map
 
@@ -54,6 +53,7 @@ public/        the pages people open in the browser
   dashboard.php  my profile, my rides, requests I received and sent
   admin.php      admin only: users, rides, transport info
   assets/        css/ and js/
+index.php      sends visitors to public/ (XAMPP convenience)
 includes/      code shared by all pages (not reachable from the browser)
   bootstrap.php  starts the session, helpers, security checks, page header/footer
   storage.php    reads and writes the .txt files
@@ -128,4 +128,5 @@ To reset everything, stop the app and delete the `data/*.txt` files; they are re
 - Do not commit `data/*.txt` (they hold real accounts).
 - Do not commit or push unless the owner asks.
 - No emojis in code, docs or commit messages.
-- Run it with the PHP built-in server (section 3). No Docker.
+- Run it with XAMPP (section 3). No Docker.
+- Keep the `.htaccess` files in `data/` and `includes/`.
